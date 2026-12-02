@@ -1,12 +1,35 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+/* ====== BURANI DOLDURUN ====== */
+const INSTAGRAM = "SENIN_HESABIN"; // @ olmadan, məsələn: screm.santa
+const TASKILATCI = "[ELAN OLUNACAQ]"; // məsələn: "Bakı Dövlət Universiteti tələbələri"
+const TARIXLER = {
+  qeydiyyat: "[ELAN OLUNACAQ]",
+  puskatma: "[ELAN OLUNACAQ]",
+  teqdimat: "[ELAN OLUNACAQ]",
+};
+const DATE_MEKAN = "[ELAN OLUNACAQ]";
+const DATE_QIYMET = "20 AZN";
+const ODENIS = "[ELAN OLUNACAQ]"; // məsələn: kartdan karta
+/* ============================= */
+
+const IG_DM = `https://ig.me/m/${INSTAGRAM}`;
+const IG_PAGE = `https://instagram.com/${INSTAGRAM}`;
 
 const steps = [
-  "Qeydiyyatdan keçin və paketinizi seçin.",
+  "Instagramda bizə DM yazın və paketinizi seçin.",
   "Ödənişi edin, iştirakınız təsdiqlənsin.",
   "Qeydiyyat bağlanandan sonra sistem püşkatma aparır.",
-  "Kabinetinizdə hədiyyə alacağınız tələbənin adını görün.",
+  "Hədiyyə alacağınız tələbənin adını DM ilə öyrənin.",
   "Hədiyyəni təqdimat günü təyin olunan məkanda təhvil verin.",
+];
+
+const themes = [
+  ["klassik", "Klassik Milad"],
+  ["gece", "Qarlı gecə"],
+  ["meshe", "Şam meşəsi"],
+  ["romantik", "Romantik"],
 ];
 
 const lights = [[128,72,"#ffd76a"],[172,98,"#ff5a5a"],[135,118,"#fffaf2"],[112,168,"#ff5a5a"],[152,176,"#ffd76a"],[192,164,"#fffaf2"],[88,232,"#ffd76a"],[128,240,"#fffaf2"],[172,226,"#ff5a5a"],[212,246,"#ffd76a"],[100,272,"#ff5a5a"],[150,266,"#ffd76a"],[196,274,"#fffaf2"]];
@@ -36,14 +59,19 @@ function Tree() {
 }
 
 export default function Home() {
-  const [pkg, setPkg] = useState("standard");
-  const [sent, setSent] = useState(false);
-  const [consent, setConsent] = useState(false);
+  const [theme, setTheme] = useState("klassik");
 
-  function submit(e) {
-    e.preventDefault();
-    setSent(true); // Hələlik yalnız nümayiş. Real saxlama 3-cü mərhələdə.
-  }
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("screm-theme");
+      if (saved && themes.some(([k]) => k === saved)) setTheme(saved);
+    } catch (e) {}
+  }, []);
+
+  useEffect(() => {
+    document.body.dataset.theme = theme;
+    try { localStorage.setItem("screm-theme", theme); } catch (e) {}
+  }, [theme]);
 
   return (
     <main>
@@ -58,8 +86,13 @@ export default function Home() {
         <a href="#top" className="logo">ScremSanta</a>
         <nav>
           <a href="#haqqinda">Haqqında</a>
-          <a href="#qaydalar">Qaydalar</a>
           <a href="#paketler">Paketlər</a>
+          <a href="#etibar">Güvən</a>
+          <div className="theme-switch" role="group" aria-label="Tema seç">
+            {themes.map(([key, label]) => (
+              <button key={key} type="button" className={`t-${key}`} title={label} aria-label={label} aria-pressed={theme === key} onClick={() => setTheme(key)} />
+            ))}
+          </div>
           <a href="#qeydiyyat" className="btn small">Qeydiyyat</a>
         </nav>
       </header>
@@ -67,7 +100,7 @@ export default function Home() {
       <section id="top" className="hero">
         <div className="hero-text">
           <h1>Kimə hədiyyə alacağını yalnız sən bilirsən.</h1>
-          <p>Universitet tələbələri üçün anonim Yeni il hədiyyə püşkatması. Qeydiyyatdan keç, adın düşən tələbəyə hədiyyə al, təqdimat günü sürpriz et.</p>
+          <p>Universitet tələbələri üçün anonim Yeni il hədiyyə püşkatması. Instagramda yaz, adın düşən tələbəyə hədiyyə al, təqdimat günü sürpriz et.</p>
           <a href="#qeydiyyat" className="btn">İştirak et</a>
         </div>
         <Tree />
@@ -76,12 +109,10 @@ export default function Home() {
       <div className="garland" aria-hidden="true" />
 
       <section id="haqqinda" className="wrap">
-        <h2>Layihə haqqında</h2>
-        <p className="lead">ScremSanta tələbələri bir-birinə hədiyyə vasitəsilə yaxınlaşdırır. Sistem iştirakçıları avtomatik cütləşdirir, heç kim özünə düşmür, hər kəs bir nəfərə hədiyyə alır və bir nəfərdən hədiyyə alır.</p>
-      </section>
-
-      <section id="qaydalar" className="wrap">
-        <h2>İştirak qaydaları</h2>
+        <h2>ScremSanta nədir?</h2>
+        <p className="lead">ScremSanta tələbələri bir-birinə hədiyyə vasitəsilə yaxınlaşdırır. Sistem iştirakçıları avtomatik cütləşdirir: heç kim özünə düşmür, hər kəs bir nəfərə hədiyyə alır və bir nəfərdən hədiyyə alır.</p>
+        <p className="lead">İstəsən tək qatıl, istəsən sevgilinlə. Cütlüklər üçün ayrıca Date paketi var.</p>
+        <h3 style={{ marginTop: "1.6em" }}>Necə işləyir?</h3>
         <ol className="steps">
           {steps.map((s) => <li key={s}>{s}</li>)}
         </ol>
@@ -108,55 +139,63 @@ export default function Home() {
               <li>Sizə kimin hədiyyə aldığını da görürsünüz</li>
             </ul>
           </article>
+          <article className="pack couple">
+            <span className="badge">Cütlüklər üçün</span>
+            <h3>Date paketi</h3>
+            <p className="price">{DATE_QIYMET} <small>/ cütlük</small></p>
+            <ul>
+              <li>İki nəfər birlikdə qeydiyyatdan keçir</li>
+              <li>Cütlük üçün ayrıca məkan rezerv olunur</li>
+              <li>Hədiyyələr bu date məkanında bir-birinə təqdim edilir</li>
+              <li>Məkan: {DATE_MEKAN}</li>
+            </ul>
+          </article>
         </div>
       </section>
 
+      <section id="etibar" className="wrap">
+        <h2>Niyə bizə güvənə bilərsiniz?</h2>
+        <div className="trust">
+          <div className="card"><h3>Kimik?</h3><p>Təşkilatçı: {TASKILATCI}. Hər sualınıza Instagram DM-də cavab veririk: <a href={IG_PAGE} target="_blank" rel="noopener noreferrer"><strong>@{INSTAGRAM}</strong></a>.</p></div>
+          <div className="card"><h3>Ödəniş necə olur?</h3><p>Ödəniş üsulu: {ODENIS}. Ödənişdən sonra iştirakınız DM ilə təsdiqlənir.</p></div>
+          <div className="card"><h3>Məlumatlar</h3><p>Yalnız sizə düşən şəxs adınızı və Instagram hesabınızı görür. Başqa heç kimə paylaşılmır.</p></div>
+          <div className="card"><h3>Qayda</h3><p>Hər iştirakçı hədiyyə almalıdır. Hədiyyəsiz qalan şəxsə haqsızlıq olmasın deyə, hədiyyə almayanların ödənişi geri qaytarılmır.</p></div>
+        </div>
+
+        <h3 style={{ marginTop: "2em" }}>Zaman cədvəli</h3>
+        <ul className="timeline">
+          <li><strong>Qeydiyyat bağlanır</strong>{TARIXLER.qeydiyyat}</li>
+          <li><strong>Püşkatma</strong>{TARIXLER.puskatma}</li>
+          <li><strong>Təqdimat günü</strong>{TARIXLER.teqdimat}</li>
+        </ul>
+      </section>
+
       <section id="qeydiyyat" className="wrap">
-        <h2>Qeydiyyat</h2>
-        {sent ? (
-          <p className="done">Məlumatlarınız qəbul edildi. Ödəniş və hesab mərhələləri tezliklə aktiv olacaq.</p>
-        ) : (
-          <form onSubmit={submit} className="form">
-            <label>Ad<input required name="ad" autoComplete="given-name" /></label>
-            <label>Soyad<input required name="soyad" autoComplete="family-name" /></label>
-            <label>E-poçt<input required type="email" name="email" autoComplete="email" /></label>
-            <label>Instagram hesabı<input required name="instagram" placeholder="@istifadeci" /></label>
-            <label>Cinsiniz
-              <select required name="cins" defaultValue="">
-                <option value="" disabled>Seçin</option>
-                <option>Kişi</option>
-                <option>Qadın</option>
-              </select>
-            </label>
-            <fieldset>
-              <legend>Paket</legend>
-              <label className="radio"><input type="radio" name="paket" checked={pkg === "standard"} onChange={() => setPkg("standard")} /> Standart — 5 AZN</label>
-              <label className="radio"><input type="radio" name="paket" checked={pkg === "premium"} onChange={() => setPkg("premium")} /> Premium — 10 AZN</label>
-            </fieldset>
-            {pkg === "premium" && (
-              <>
-                <label>Hədiyyə alacağınızın cinsi
-                  <select required name="hedef" defaultValue="">
-                    <option value="" disabled>Seçin</option>
-                    <option>Kişi</option>
-                    <option>Qadın</option>
-                    <option>Fərqi yoxdur</option>
-                  </select>
-                </label>
-                <label className="check">
-                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
-                  Premium iştirakçıların qarşı tərəfin kimliyini görəcəyini bilirəm və bununla razıyam.
-                </label>
-              </>
-            )}
-            <button className="btn" type="submit">Qeydiyyatı göndər</button>
-          </form>
-        )}
+        <h2>Qeydiyyat Instagram DM ilə</h2>
+        <p className="lead">Saytda form yoxdur. İştirak üçün Instagram hesabımıza şəxsi mesaj yazın.</p>
+        <p><a className="btn" href={IG_DM} target="_blank" rel="noopener noreferrer">Instagramda DM yaz</a></p>
+        <h3 style={{ marginTop: "1.4em" }}>Mesajda nə yazmalısınız?</h3>
+        <ul className="dm-list">
+          <li>Ad və soyadınız</li>
+          <li>Instagram hesabınız</li>
+          <li>Cinsiniz (kişi / qadın)</li>
+          <li>Paket: Standart, Premium və ya Date</li>
+          <li>Premium üçün: hədiyyə alacağınızın cinsi. Premium iştirakçıların qarşı tərəfin kimliyini görəcəyini qəbul etmiş olursunuz.</li>
+          <li>Date paketi üçün: sevgilinin ad, soyad və Instagram hesabı</li>
+        </ul>
+      </section>
+
+      <section className="wrap faq">
+        <h2>Tez-tez verilən suallar</h2>
+        <details><summary>Hədiyyə üçün büdcə nə qədərdir?</summary><p>Minimum məbləğ qeydiyyatdan sonra bildiriləcək.</p></details>
+        <details><summary>Hədiyyə almasam nə olur?</summary><p>Ödəniş geri qaytarılmır. Sizə düşən şəxs hədiyyəsiz qalmasın deyə bu qaydaya əməl etmək vacibdir.</p></details>
+        <details><summary>Tək sayda iştirakçı olsa nə olur?</summary><p>Püşkatma bütün iştirakçılara hədiyyə düşəcək şəkildə qurulur. Ehtiyac olarsa sizinlə DM-də əlaqə saxlanılır.</p></details>
+        <details><summary>Date paketində hədiyyə necə verilir?</summary><p>Cütlük üçün rezerv olunan məkanda bir-birinizə hədiyyələrinizi təqdim edirsiniz.</p></details>
       </section>
 
       <footer>
         <span>ScremSanta</span>
-        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={IG_PAGE} target="_blank" rel="noopener noreferrer">Instagram</a>
       </footer>
     </main>
   );
