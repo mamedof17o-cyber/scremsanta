@@ -5,13 +5,13 @@ import { useEffect, useState } from "react";
 const INSTAGRAM = "secretsanta.adnsu"; // @ olmadan, məsələn: screm.santa
 const TASKILATCI = "[instaqra admin]"; // məsələn: "Bakı Dövlət Universiteti tələbələri"
 const TARIXLER = {
-  qeydiyyat: "[ELAN OLUNACAQ]",
+  qeydiyyat: "[INSTAQRAM DM]",
   puskatma: "[ELAN OLUNACAQ]",
   teqdimat: "[ELAN OLUNACAQ]",
 };
 const DATE_MEKAN = "[ELAN OLUNACAQ]";
 const DATE_QIYMET = "50 AZN";
-const ODENIS = "[ELAN OLUNACAQ]"; // məsələn: kartdan karta
+const ODENIS = "[INSTAQRAM DM]"; // məsələn: kartdan karta
 /* ============================= */
 
 const IG_DM = `https://ig.me/m/${INSTAGRAM}`;
