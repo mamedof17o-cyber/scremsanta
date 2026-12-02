@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 
 /* ====== BURANI DOLDURUN ====== */
-const INSTAGRAM = "SENIN_HESABIN"; // @ olmadan, məsələn: screm.santa
-const TASKILATCI = "[ELAN OLUNACAQ]"; // məsələn: "Bakı Dövlət Universiteti tələbələri"
+const INSTAGRAM = "secretsanta.adnsu"; // @ olmadan, məsələn: screm.santa
+const TASKILATCI = "[instaqra admin]"; // məsələn: "Bakı Dövlət Universiteti tələbələri"
 const TARIXLER = {
   qeydiyyat: "[ELAN OLUNACAQ]",
   puskatma: "[ELAN OLUNACAQ]",
