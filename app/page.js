@@ -10,7 +10,7 @@ const TARIXLER = {
   teqdimat: "[ELAN OLUNACAQ]",
 };
 const DATE_MEKAN = "[ELAN OLUNACAQ]";
-const DATE_QIYMET = "20 AZN";
+const DATE_QIYMET = "50 AZN";
 const ODENIS = "[ELAN OLUNACAQ]"; // məsələn: kartdan karta
 /* ============================= */
 
