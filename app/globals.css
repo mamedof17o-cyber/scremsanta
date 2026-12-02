@@ -46,3 +46,48 @@ footer{display:flex;justify-content:space-between;padding:30px 5vw;border-top:1p
 @keyframes fall{to{transform:translateY(105vh) translateX(40px)}}
 @media(prefers-reduced-motion:reduce){.snow,.halo,.bulb{animation:none}html{scroll-behavior:auto}}
 
+/* ===== YENİ ƏLAVƏLƏR ===== */
+
+/* Tema seçici */
+.theme-switch{display:flex;gap:8px;align-items:center}
+.theme-switch button{width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);cursor:pointer;padding:0}
+.theme-switch button[aria-pressed="true"]{outline:3px solid var(--white);outline-offset:2px}
+.theme-switch .t-klassik{background:#6b1426}
+.theme-switch .t-gece{background:#14213d}
+.theme-switch .t-meshe{background:#0f3d2e}
+.theme-switch .t-romantik{background:#c2447a}
+
+/* Temalar */
+body[data-theme="gece"]{--bordo:#0b1530;--bordo2:#1d2f5c;--red:#2a4a8a;--gold:#c9d6ee;--white:#f4f8ff;background:radial-gradient(ellipse at 50% -10%,#1d2f5c 0,#0b1530 55%,#050a1a 100%);background-attachment:fixed}
+body[data-theme="gece"] .nav{background:rgba(11,21,48,.9)}
+body[data-theme="meshe"]{--bordo:#0b2e22;--bordo2:#145238;--red:#1f7a4f;--gold:#e3c26a;--white:#f6faf4;background:radial-gradient(ellipse at 50% -10%,#145238 0,#0b2e22 55%,#05190f 100%);background-attachment:fixed}
+body[data-theme="meshe"] .nav{background:rgba(11,46,34,.9)}
+body[data-theme="romantik"]{--bordo:#4a0f2e;--bordo2:#7a1d4c;--red:#c2447a;--gold:#ffc9dc;--white:#fff7fa;background:radial-gradient(ellipse at 50% -10%,#9a2a62 0,#4a0f2e 55%,#2a0719 100%);background-attachment:fixed}
+body[data-theme="romantik"] .nav{background:rgba(74,15,46,.9)}
+
+/* Date paketi kartı */
+.couple{position:relative;border:2px solid var(--gold);background:linear-gradient(160deg,rgba(194,68,122,.35),rgba(0,0,0,.2))}
+.badge{position:absolute;top:-14px;left:20px;background:var(--gold);color:var(--bordo);font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:999px}
+.couple .price small{font-size:1rem;opacity:.8;font-weight:400}
+
+/* Etibar kartları */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{padding:22px;border:1px solid rgba(212,175,95,.4);border-radius:14px;background:rgba(0,0,0,.18)}
+.card h3{font-size:1.2rem;color:var(--gold)}
+.card p{margin:0}
+
+/* Zaman cədvəli */
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--gold)}
+.timeline li{padding:0 0 22px 22px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-10px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.timeline strong{display:block;color:var(--gold)}
+
+/* FAQ */
+.faq details{border-bottom:1px solid rgba(212,175,95,.3);padding:14px 0;max-width:700px}
+.faq summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.faq p{margin:.6em 0 0}
+
+/* DM bölməsi */
+.dm-list{padding-left:1.2em;max-width:60ch}
+.dm-list li{margin-bottom:.5em}
+.dm-list li::marker{color:var(--gold)}
