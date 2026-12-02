@@ -9,6 +9,32 @@ const steps = [
   "Hədiyyəni təqdimat günü təyin olunan məkanda təhvil verin.",
 ];
 
+const lights = [[128,72,"#ffd76a"],[172,98,"#ff5a5a"],[135,118,"#fffaf2"],[112,168,"#ff5a5a"],[152,176,"#ffd76a"],[192,164,"#fffaf2"],[88,232,"#ffd76a"],[128,240,"#fffaf2"],[172,226,"#ff5a5a"],[212,246,"#ffd76a"],[100,272,"#ff5a5a"],[150,266,"#ffd76a"],[196,274,"#fffaf2"]];
+
+function Tree() {
+  return (
+    <svg className="tree" viewBox="0 0 300 400" role="img" aria-label="Bəzədilmiş Yeni il küknarı">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stopColor="#ffd76a" stopOpacity=".9" /><stop offset="1" stopColor="#ffd76a" stopOpacity="0" /></radialGradient>
+        <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a7a55" /><stop offset="1" stopColor="#134230" /></linearGradient>
+      </defs>
+      <circle cx="150" cy="38" r="46" fill="url(#glow)" className="halo" />
+      <rect x="133" y="285" width="34" height="42" fill="#5a3a22" />
+      <polygon points="150,150 44,290 256,290" fill="url(#leaf)" />
+      <polygon points="150,92 66,210 234,210" fill="url(#leaf)" />
+      <polygon points="150,44 88,134 212,134" fill="url(#leaf)" />
+      <path d="M96 128 Q150 150 204 128 M72 205 Q150 232 228 205 M54 284 Q150 316 246 284" stroke="#d4af5f" strokeWidth="3" fill="none" />
+      <polygon points="150,12 156,30 175,30 160,41 166,59 150,48 134,59 140,41 125,30 144,30" fill="#ffd76a" />
+      {lights.map(([x, y, c], i) => (
+        <circle key={i} className="bulb" cx={x} cy={y} r="6" fill={c} style={{ animationDelay: `${(i % 5) * -0.6}s` }} />
+      ))}
+      <rect x="62" y="332" width="64" height="52" fill="#8b1a1a" /><rect x="90" y="332" width="8" height="52" fill="#d4af5f" /><rect x="62" y="354" width="64" height="8" fill="#d4af5f" />
+      <rect x="176" y="346" width="58" height="38" fill="#d4af5f" /><rect x="201" y="346" width="8" height="38" fill="#8b1a1a" /><rect x="176" y="361" width="58" height="8" fill="#8b1a1a" />
+      <rect x="128" y="352" width="42" height="32" fill="#fffaf2" /><rect x="145" y="352" width="8" height="32" fill="#8b1a1a" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [pkg, setPkg] = useState("standard");
   const [sent, setSent] = useState(false);
@@ -22,9 +48,10 @@ export default function Home() {
   return (
     <main>
       <div className="snow" aria-hidden="true">
-        {Array.from({ length: 24 }).map((_, i) => (
-          <span key={i} style={{ left: `${(i * 4.3) % 100}%`, animationDelay: `${(i % 8) * -1.7}s`, animationDuration: `${9 + (i % 5) * 2}s` }} />
-        ))}
+        {Array.from({ length: 40 }).map((_, i) => {
+          const s = 4 + (i % 4) * 2;
+          return <span key={i} style={{ left: `${(i * 2.7) % 100}%`, width: s, height: s, opacity: 0.4 + (i % 4) * 0.15, animationDelay: `${(i % 10) * -1.5}s`, animationDuration: `${8 + (i % 6) * 2}s` }} />;
+        })}
       </div>
 
       <header className="nav">
@@ -38,10 +65,15 @@ export default function Home() {
       </header>
 
       <section id="top" className="hero">
-        <h1>Kimə hədiyyə alacağını yalnız sən bilirsən.</h1>
-        <p>Universitet tələbələri üçün anonim Yeni il hədiyyə püşkatması. Qeydiyyatdan keç, adın düşən tələbəyə hədiyyə al, təqdimat günü sürpriz et.</p>
-        <a href="#qeydiyyat" className="btn">İştirak et</a>
+        <div className="hero-text">
+          <h1>Kimə hədiyyə alacağını yalnız sən bilirsən.</h1>
+          <p>Universitet tələbələri üçün anonim Yeni il hədiyyə püşkatması. Qeydiyyatdan keç, adın düşən tələbəyə hədiyyə al, təqdimat günü sürpriz et.</p>
+          <a href="#qeydiyyat" className="btn">İştirak et</a>
+        </div>
+        <Tree />
       </section>
+
+      <div className="garland" aria-hidden="true" />
 
       <section id="haqqinda" className="wrap">
         <h2>Layihə haqqında</h2>
